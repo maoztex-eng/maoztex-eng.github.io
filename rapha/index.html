@@ -309,7 +309,7 @@ tr.total td{font-weight:700;background:var(--pine);color:var(--on-pine)}
 <div id="toast" class="toast" hidden></div>
 <div id="overlay" class="overlay" hidden><div class="sheet" id="sheet"></div></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script>
@@ -393,8 +393,8 @@ ko:{
   takePhoto:'사진 찍기 / 고르기',addPhoto:'사진 더 넣기',removePhoto:'사진 빼기',photoN:n=>`사진 ${n}`,maxPhotos:n=>`한 번에 사진 ${n}장까지 넣을 수 있어요.`,
   readStart:'글씨 읽기 시작',reading:'손글씨를 읽는 중이에요…',readingHint:'1~2분 걸릴 수 있어요. 화면을 닫지 말고 기다려 주세요.',stop:'그만하기',
   impPrivacy:'사진은 글씨를 읽는 데에만 쓰이고, 확인 후 저장한 글자만 기록에 남아요. 읽을 때마다 OpenAI(ChatGPT) 이용료가 조금 들어요.',
-  impUnavail:'로그인한 뒤에 쓸 수 있어요.',impLocal:'인터넷에 연결되어 있어야 사진 읽기를 쓸 수 있어요.',impNoKey:'ChatGPT 연결 열쇠(API 키)가 아직 등록되지 않았어요. Supabase 설정에 OPENAI_API_KEY를 넣어 주세요.',impBadKey:'ChatGPT 연결 열쇠(API 키)가 맞지 않아요. 키를 다시 확인해 주세요.',impNoCredit:'OpenAI 계정에 남은 이용료가 없어요. OpenAI 결제 페이지에서 충전해 주세요.',impBadModel:'설정한 ChatGPT 모델 이름을 찾을 수 없어요. OPENAI_MODEL 값을 확인해 주세요.',
-  impDenied:'이 계정은 사진 읽기를 쓸 수 없어요. 허용된 이메일로 로그인해 주세요.',impBusy:'지금은 요청이 많아요. 잠시 후 다시 눌러 주세요.',impBadImg:'이 사진은 열 수 없어요. JPG나 PNG 사진으로 다시 찍어 주세요.',
+  impUnavail:'인터넷에 연결된 실제 기록 화면에서 쓸 수 있어요.',impLocal:'인터넷에 연결되어 있어야 사진 읽기를 쓸 수 있어요.',impNoKey:'ChatGPT 연결 열쇠(API 키)가 아직 등록되지 않았어요. Supabase 설정에 OPENAI_API_KEY를 넣어 주세요.',impBadKey:'ChatGPT 연결 열쇠(API 키)가 맞지 않아요. 키를 다시 확인해 주세요.',impNoCredit:'OpenAI 계정에 남은 이용료가 없어요. OpenAI 결제 페이지에서 충전해 주세요.',impBadModel:'설정한 ChatGPT 모델 이름을 찾을 수 없어요. OPENAI_MODEL 값을 확인해 주세요.',
+  impDenied:'연결 코드를 확인해 주세요.',impBusy:'지금은 요청이 많아요. 잠시 후 다시 눌러 주세요.',impBadImg:'이 사진은 열 수 없어요. JPG나 PNG 사진으로 다시 찍어 주세요.',
   impFailRead:'글씨를 읽지 못했어요. 더 밝고 선명하게 다시 찍어 주세요.',impFail:'연결이 끊겨 읽지 못했어요. 다시 눌러 주세요.',notChart:'진료 카드 사진이 아닌 것 같아요. 종이 전체가 나오게 다시 찍어 주세요.',
   reviewTitle:'읽은 내용 확인',reviewHint:'사진에서 읽은 내용이에요. 노란색 칸은 글씨가 흐려서 확인이 필요해요. 틀린 곳을 고친 뒤 저장하세요. 사진을 누르면 크게 볼 수 있어요.',
   whoIs:'어느 환자인가요?',addToExisting:'이미 등록된 환자에 추가',asNew:'새 환자로 등록',updateExisting:'비어 있던 정보만 사진 내용으로 채워져요. 고칠 곳이 있으면 고치세요.',
@@ -419,16 +419,16 @@ ko:{
   expected:n=>`오늘 오기로 한 환자 ${n}명`,waiting:'기다리는 중',
   moreFiles:'파일 받기',moreSettings:'설정과 도움말',reportDesc:'기간별 방문 수와 많이 온 증상',backupShort:'모든 기록을 엑셀 하나로 (노트북·아이패드)',
   langL:'화면 언어 바꾸기',practiceDesc:'예시 환자로 눌러 볼 수 있어요. 저장되지 않아요.',homeLinkL:'환자용 홈페이지',homeLinkDesc:'환자들에게 보여 줄 안내 페이지',
-  statusOk:'저장 연결됨 · 같은 이메일로 로그인하면 노트북·아이패드에서 같은 기록이 보여요',staffNote:'내 이메일로 로그인해야만 기록이 보여요.',
+  statusOk:'저장 연결됨 · 연결 코드로 이어진 노트북·아이패드에서 같은 기록이 보여요',staffNote:'연결 코드가 있는 기기에서만 기록이 보여요.',
   installTitle:'앱처럼 홈 화면에 놓기',installShort:'아이패드·휴대폰·노트북에 아이콘 만들기',
-  installIntro:'노트북과 아이패드의 Chrome에서 이 사이트를 열고 같은 이메일로 로그인하면 같은 기록이 보여요. 한 번만 해 두면 아이콘을 눌러 바로 열 수 있어요.',
-  instIpad:'아이패드 (Chrome)',instIpadSteps:['아이패드에서 Chrome을 열고 이 사이트 주소를 여세요.','노트북과 같은 이메일·비밀번호로 로그인하세요.','주소창 오른쪽의 공유 버튼(네모에 위쪽 화살표)을 누르세요.','‘홈 화면에 추가’를 누르고 이름을 ‘라파 기록’으로 바꾼 뒤 ‘추가’를 누르세요.','홈 화면의 아이콘을 누르면 앱처럼 열려요. 오른쪽 위 ‘가가’ 버튼으로 글씨 크기를 맞추세요.'],
+  installIntro:'노트북과 아이패드의 Chrome에서 이 사이트를 열고, 아이패드는 연결 코드로 이어 주면 같은 기록이 보여요. 한 번만 해 두면 아이콘을 눌러 바로 열 수 있어요.',
+  instIpad:'아이패드 (Chrome)',instIpadSteps:['아이패드에서 Chrome을 열고 이 사이트 주소를 여세요.','‘연결하기’에 노트북의 연결 코드를 넣으세요. (노트북: 더보기 → 기기 연결)','주소창 오른쪽의 공유 버튼(네모에 위쪽 화살표)을 누르세요.','‘홈 화면에 추가’를 누르고 이름을 ‘라파 기록’으로 바꾼 뒤 ‘추가’를 누르세요.','홈 화면의 아이콘을 누르면 앱처럼 열려요. 오른쪽 위 ‘가가’ 버튼으로 글씨 크기를 맞추세요.'],
   instAndroid:'안드로이드 휴대폰 (Chrome)',instAndroidSteps:['Chrome에서 이 기록 페이지를 여세요.','오른쪽 위 ⋮ 버튼을 누르세요.','‘홈 화면에 추가’를 누르고 ‘추가’를 누르세요.'],
   instLaptop:'노트북 (Chrome)',instLaptopSteps:['Chrome에서 이 기록 페이지를 여세요.','오른쪽 위 ⋮ → ‘전송, 저장, 공유’ → ‘바로가기 만들기’를 누르세요.','‘창으로 열기’에 체크하고 ‘만들기’를 누르면 바탕화면에 아이콘이 생겨요.'],
   fsTitle:'글씨 크기',fs0:'보통',fs1:'크게',fs2:'더 크게',fs3:'아주 크게',fsSmaller:'글씨 작게',fsBigger:'글씨 크게',
   fsPreviewT:'미리 보기',fsPreview:'María López · 허리 통증 · 통증 6 · 3번째 방문',
   fsNote:'고른 크기는 이 기기에 기억돼요. 아이패드와 휴대폰에서 따로 정할 수 있어요. 손가락 두 개로 벌려서 화면을 더 크게 볼 수도 있어요.',
-  installNote:'아이콘으로 열어도 기록은 같은 곳에 저장돼요. 처음 한 번 로그인하면 다음부터는 바로 열려요.',
+  installNote:'아이콘으로 열어도 기록은 같은 곳에 저장돼요. 한 번 연결하면 다음부터는 바로 열려요.',
   voiceTitle:'말로 입력하기 (음성)',voiceShort:'휴대폰·아이패드 키보드의 마이크로 말하기',
   voiceIntro:'노트북 Chrome에서는 🎤 말하기 버튼을 누르고 바로 말하면 글자로 바뀌어요. 아이패드에서 바로 안 되면 키보드가 열리니, 키보드의 마이크 버튼을 누르고 말하세요.',
   dev_ios:'아이패드 · 아이폰',dev_android:'안드로이드 휴대폰',dev_mac:'맥 노트북',dev_win:'윈도우 노트북',thisDevice:'지금 이 기기',
@@ -456,6 +456,15 @@ ko:{
   jSave:'백업 파일 저장하기',jLoad:'백업 파일 불러오기',jSaved:'백업 파일을 저장했어요.',jBad:'이 파일은 라파 백업 파일이 아니에요.',
   jLoading:'불러오는 중이에요…',jDone:(p,v)=>`불러왔어요. 새 환자 ${p}명 · 새 방문 기록 ${v}건`,jPractice:'연습 화면에서는 불러올 수 없어요.',
   micStop:'말하는 중 · 다시 누르면 멈춰요',
+  welcomeTitle:'시작하기',welcomeIntro:'비밀번호 없이 써요. 이 기기에서 처음 시작하거나, 다른 기기에서 받은 연결 코드로 같은 기록에 연결하세요.',
+  startHere:'이 기기에서 처음 시작하기',startHereHint:'처음 한 번만 누르세요. 노트북에서 먼저 시작하고, 아이패드는 아래 ‘연결하기’로 이어 주세요.',
+  connectTitle:'다른 기기의 기록에 연결하기',connectIntro:'먼저 시작한 기기의 ‘더보기 → 기기 연결 (아이패드 추가)’에 나온 20글자 코드를 넣으세요. QR이나 연결 링크로 열면 자동으로 연결돼요.',
+  codeL:'연결 코드',connectBtn:'연결하기',codeShort:'코드 20글자를 모두 넣어 주세요.',codeWrong:'연결 코드가 맞지 않아요. 다시 확인해 주세요.',
+  startedToast:'이 기기에서 기록을 시작했어요.',connectedToast:'연결됐어요. 같은 기록이 보여요.',
+  devTitle:'기기 연결 (아이패드 추가)',devShort:'연결 코드 · QR · 링크',devIntro:'아이패드나 다른 노트북에서 이 사이트를 열고 아래 코드를 넣으면 같은 기록이 보여요. 링크나 QR로 열면 바로 연결돼요.',
+  qrHint:'아이패드 카메라로 찍어도 돼요 (열리는 브라우저에 연결돼요)',copyCode:'코드 복사',copyLink:'연결 링크 복사',copied:'복사했어요.',
+  codeSafe:'이 코드가 곧 열쇠예요. 코드나 링크를 가진 사람은 기록을 볼 수 있으니 다른 사람에게 보내지 마세요. 종이에 적어 안전한 곳에 보관해 두면, 기기를 바꿔도 다시 연결할 수 있어요.',
+  forgetBtn:'이 기기 연결 끊기',forgetWarn:'이 기기에서만 연결이 끊겨요. 기록은 지워지지 않지만, 다시 보려면 연결 코드가 꼭 필요해요. 코드를 적어 두셨나요?',forgetYes:'네, 연결 끊기',
   loginTitle:'로그인',loginIntro:'이메일과 비밀번호로 로그인하면 노트북과 아이패드에서 같은 기록을 볼 수 있어요.',email:'이메일',password:'비밀번호 (6자 이상)',
   loginBtn:'로그인',signupBtn:'처음이에요 · 가입하기',forgotBtn:'비밀번호를 잊었어요',logoutBtn:'로그아웃',
   loginNote:'기록은 내 계정에만 저장되고, 다른 사람은 볼 수 없어요. 한 번 로그인하면 다음부터는 바로 열려요.',
@@ -545,8 +554,8 @@ es:{
   takePhoto:'Tomar o elegir foto',addPhoto:'Agregar otra foto',removePhoto:'Quitar foto',photoN:n=>`Foto ${n}`,maxPhotos:n=>`Hasta ${n} fotos a la vez.`,
   readStart:'Leer la letra',reading:'Leyendo la letra a mano…',readingHint:'Puede tardar 1 o 2 minutos. No cierre la pantalla.',stop:'Detener',
   impPrivacy:'La foto solo se usa para leer la letra; solo se guarda el texto que usted revise. Cada lectura tiene un pequeño costo de OpenAI (ChatGPT).',
-  impUnavail:'Disponible después de iniciar sesión.',impLocal:'Se necesita internet para leer fotos.',impNoKey:'Falta registrar la clave de ChatGPT (API key). Agregue OPENAI_API_KEY en Supabase.',impBadKey:'La clave de ChatGPT (API key) no es válida. Revísela.',impNoCredit:'La cuenta de OpenAI no tiene saldo. Recárguela en la página de pagos de OpenAI.',impBadModel:'No se encontró el modelo de ChatGPT configurado. Revise OPENAI_MODEL.',
-  impDenied:'Esta cuenta no puede leer fotos. Inicie sesión con el correo permitido.',impBusy:'Hay muchas solicitudes ahora. Intente en un momento.',impBadImg:'No se puede abrir esta foto. Tómela otra vez en JPG o PNG.',
+  impUnavail:'Disponible en los registros reales con internet.',impLocal:'Se necesita internet para leer fotos.',impNoKey:'Falta registrar la clave de ChatGPT (API key). Agregue OPENAI_API_KEY en Supabase.',impBadKey:'La clave de ChatGPT (API key) no es válida. Revísela.',impNoCredit:'La cuenta de OpenAI no tiene saldo. Recárguela en la página de pagos de OpenAI.',impBadModel:'No se encontró el modelo de ChatGPT configurado. Revise OPENAI_MODEL.',
+  impDenied:'Revise el código de conexión.',impBusy:'Hay muchas solicitudes ahora. Intente en un momento.',impBadImg:'No se puede abrir esta foto. Tómela otra vez en JPG o PNG.',
   impFailRead:'No se pudo leer la letra. Tome la foto con más luz y nitidez.',impFail:'Se cortó la conexión. Toque otra vez.',notChart:'No parece una ficha. Tome la foto con la hoja completa.',
   reviewTitle:'Revisar lo leído',reviewHint:'Esto es lo que se leyó en la foto. Los campos amarillos estaban borrosos: revíselos. Corrija y luego guarde. Toque la foto para verla grande.',
   whoIs:'¿Qué paciente es?',addToExisting:'Agregar a paciente registrado',asNew:'Registrar como paciente nuevo',updateExisting:'Solo se llenan los datos que estaban vacíos. Corrija si hace falta.',
@@ -571,16 +580,16 @@ es:{
   expected:n=>`Pacientes citados para hoy: ${n}`,waiting:'Pendiente',
   moreFiles:'Descargas',moreSettings:'Ajustes y ayuda',reportDesc:'Visitas por periodo y síntomas más frecuentes',backupShort:'Todos los registros en un Excel (computadora o iPad)',
   langL:'Cambiar idioma',practiceDesc:'Pruebe con pacientes de ejemplo. Nada se guarda.',homeLinkL:'Página para pacientes',homeLinkDesc:'Información para mostrar a los pacientes',
-  statusOk:'Guardado activo · con el mismo correo se ve igual en la computadora y el iPad',staffNote:'Los registros solo se ven al iniciar sesión con mi correo.',
+  statusOk:'Guardado activo · los equipos conectados con el código ven los mismos registros',staffNote:'Solo los equipos con el código ven los registros.',
   installTitle:'Ponerla como app en la pantalla',installShort:'Crear un ícono en iPad, celular o computadora',
-  installIntro:'Abra este sitio en Chrome de la computadora y del iPad e inicie sesión con el mismo correo: verá los mismos registros. Hágalo una vez y luego ábrala con el ícono.',
-  instIpad:'iPad (Chrome)',instIpadSteps:['En el iPad abra Chrome y la dirección de este sitio.','Inicie sesión con el mismo correo y contraseña de la computadora.','Toque el botón Compartir (cuadro con flecha) junto a la barra de direcciones.','Toque “Agregar a pantalla de inicio”, póngale “Rafa” y toque “Agregar”.','Toque el ícono para abrirla como app. Ajuste la letra con el botón “가가” arriba a la derecha.'],
+  installIntro:'Abra este sitio en Chrome de la computadora y del iPad, y conecte el iPad con el código: verá los mismos registros. Hágalo una vez y luego ábrala con el ícono.',
+  instIpad:'iPad (Chrome)',instIpadSteps:['En el iPad abra Chrome y la dirección de este sitio.','En “Conectar” escriba el código de la computadora (Más → Conectar equipo).','Toque el botón Compartir (cuadro con flecha) junto a la barra de direcciones.','Toque “Agregar a pantalla de inicio”, póngale “Rafa” y toque “Agregar”.','Toque el ícono para abrirla como app. Ajuste la letra con el botón “가가” arriba a la derecha.'],
   instAndroid:'Celular Android (Chrome)',instAndroidSteps:['Abra esta página en Chrome.','Toque ⋮ arriba a la derecha.','Toque “Agregar a la pantalla principal” y luego “Agregar”.'],
   instLaptop:'Computadora (Chrome)',instLaptopSteps:['Abra esta página en Chrome.','Toque ⋮ → “Transmitir, guardar y compartir” → “Crear acceso directo”.','Marque “Abrir como ventana” y toque “Crear”: aparece un ícono en el escritorio.'],
   fsTitle:'Tamaño de letra',fs0:'Normal',fs1:'Grande',fs2:'Más grande',fs3:'Muy grande',fsSmaller:'Letra más pequeña',fsBigger:'Letra más grande',
   fsPreviewT:'Vista previa',fsPreview:'María López · Dolor lumbar · Dolor 6 · Visita n.º 3',
   fsNote:'El tamaño elegido se recuerda en este equipo; en el iPad y en el celular se puede elegir por separado. También puede ampliar con dos dedos.',
-  installNote:'Desde el ícono los registros se guardan en el mismo lugar. Después de iniciar sesión una vez, se abre directo.',
+  installNote:'Desde el ícono los registros se guardan en el mismo lugar. Después de conectar una vez, se abre directo.',
   voiceTitle:'Dictar por voz',voiceShort:'Hablar con el micrófono del teclado del celular o iPad',
   voiceIntro:'En Chrome de la computadora toque 🎤 Hablar y hable: se convierte en texto. Si en el iPad no funciona directo, se abre el teclado: toque su micrófono y hable.',
   dev_ios:'iPad · iPhone',dev_android:'Celular Android',dev_mac:'Computadora Mac',dev_win:'Computadora Windows',thisDevice:'Este equipo',
@@ -608,6 +617,15 @@ es:{
   jSave:'Guardar respaldo',jLoad:'Cargar respaldo',jSaved:'Se guardó el respaldo.',jBad:'Este archivo no es un respaldo de Rafa.',
   jLoading:'Cargando…',jDone:(p,v)=>`Listo. Pacientes nuevos: ${p} · visitas nuevas: ${v}`,jPractice:'En el modo de práctica no se puede cargar.',
   micStop:'Escuchando · toque otra vez para parar',
+  welcomeTitle:'Comenzar',welcomeIntro:'Se usa sin contraseña. Empiece en este equipo, o conéctese a los registros de otro equipo con su código.',
+  startHere:'Empezar en este equipo',startHereHint:'Tóquelo solo la primera vez. Empiece en la computadora y conecte el iPad abajo con “Conectar”.',
+  connectTitle:'Conectar con los registros de otro equipo',connectIntro:'Escriba el código de 20 letras que aparece en “Más → Conectar equipo (agregar iPad)” del primer equipo. Con el QR o el enlace se conecta solo.',
+  codeL:'Código de conexión',connectBtn:'Conectar',codeShort:'Escriba las 20 letras del código.',codeWrong:'El código no es correcto. Revíselo.',
+  startedToast:'Se empezaron los registros en este equipo.',connectedToast:'Conectado. Ya ve los mismos registros.',
+  devTitle:'Conectar equipo (agregar iPad)',devShort:'Código · QR · enlace',devIntro:'Abra este sitio en el iPad u otra computadora y escriba este código para ver los mismos registros. Con el enlace o el QR se conecta directo.',
+  qrHint:'También puede escanearlo con la cámara del iPad',copyCode:'Copiar código',copyLink:'Copiar enlace',copied:'Copiado.',
+  codeSafe:'Este código es la llave. Quien tenga el código o el enlace puede ver los registros: no lo envíe a otras personas. Anótelo en papel y guárdelo: así puede volver a conectarse si cambia de equipo.',
+  forgetBtn:'Desconectar este equipo',forgetWarn:'Solo se desconecta este equipo. Los registros no se borran, pero para verlos otra vez necesitará el código. ¿Lo tiene anotado?',forgetYes:'Sí, desconectar',
   loginTitle:'Iniciar sesión',loginIntro:'Con su correo y contraseña verá los mismos registros en la computadora y el iPad.',email:'Correo',password:'Contraseña (6 o más)',
   loginBtn:'Iniciar sesión',signupBtn:'Es la primera vez · Registrarme',forgotBtn:'Olvidé mi contraseña',logoutBtn:'Cerrar sesión',
   loginNote:'Los registros se guardan solo en su cuenta; nadie más los ve. Después de entrar una vez, se abre directo.',
@@ -734,9 +752,20 @@ function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify({patients:real
 function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LKEY))||{};real.patients=d.patients||[];real.visits=d.visits||[];real.symptoms=d.symptoms||{}}catch(e){}markNew(real);real.loaded=true}
 const localDownloads={save:async({filename,data})=>{const blob=data instanceof Blob?data:new Blob([data]);const url=URL.createObjectURL(blob);
   const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);return{status:'saved'}}};
-// ---- personal site: records live in Supabase, each login sees only its own rows ----
-const SB_URL='https://ecioytavlezvvzpbszhf.supabase.co',SB_KEY='sb_publishable_y9jNq2aF0MFoLnDT4tuG6w_R4HP5sEI';
-let sb=null,sbUser=null,sbChan=null;
+// ---- personal site without passwords: a long random connection code on each device ----
+const FN_URL='https://ecioytavlezvvzpbszhf.supabase.co/functions/v1/vault',SB_KEY='sb_publishable_y9jNq2aF0MFoLnDT4tuG6w_R4HP5sEI';
+const ALPH='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+const KEY_STORE='rapha-code';
+let vaultKey=null,lastSync='';
+const fmtCode=k=>k.replace(/(.{4})(?=.)/g,'$1-');
+const cleanCode=v=>String(v||'').toUpperCase().replace(/[^0-9A-Z]/g,'');
+function newCode(){const a=new Uint8Array(20);crypto.getRandomValues(a);return Array.from(a,x=>ALPH[x%32]).join('')}
+async function call(action,extra={},signal){
+  let r;try{r=await fetch(FN_URL,{method:'POST',signal,headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify({action,key:vaultKey,...extra})})}
+  catch(e){const er=new Error('net');er.code=e&&e.name==='AbortError'?'cancelled':'network';throw er}
+  let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok||j.error){const er=new Error(j.error||'upstream');er.code=j.error||'upstream';throw er}
+  return j}
 const KIND={patients:'patient',visits:'visit',settings:'symptom'};
 const strip=o=>{if(!o)return o;const{nth,isNew,...r}=o;return r};
 const maps={patient:{},visit:{},symptom:{}};
@@ -744,97 +773,98 @@ function fullObj(kind,id){return kind==='patient'?strip(real.patients.find(x=>x.
 function rowFor(kind,id,obj){
   const del=kind!=='symptom'&&!!(obj&&obj.deleted&&Object.keys(obj).length===1);
   const data=del?{}:(fullObj(kind,id)||obj||{});
-  return {user_id:sbUser.id,kind,id,data,deleted:del,updated_at:new Date().toISOString()};
+  if(del)delete maps[kind][id];else maps[kind][id]=data;
+  return {kind,id,data,deleted:del};
 }
-function sbWrite(rows){
+function vWrite(rows){
   if(dbState==='local'){saveLocal();return Promise.resolve()}
-  const job=async()=>{for(let i=0;i<rows.length;i+=500){const {error}=await sb.from('records').upsert(rows.slice(i,i+500),{onConflict:'user_id,kind,id'});if(error)throw error}cacheSave()};
+  cacheSave();
+  const job=async()=>{for(let i=0;i<rows.length;i+=500)await call('put',{rows:rows.slice(i,i+500)})};
   qChain=qChain.catch(()=>{}).then(job);return qChain;
 }
-function putItem(col,bucket,id,obj){if(dbState==='local'){saveLocal();return Promise.resolve()}const k=KIND[col];return sbWrite([rowFor(k,id,obj)])}
-function putBucket(col,bucket,items){if(dbState==='local'){saveLocal();return Promise.resolve()}const k=KIND[col];return sbWrite(Object.keys(items).map(id=>rowFor(k,id,items[id])))}
+function putItem(col,bucket,id,obj){if(dbState==='local'){saveLocal();return Promise.resolve()}return vWrite([rowFor(KIND[col],id,obj)])}
+function putBucket(col,bucket,items){if(dbState==='local'){saveLocal();return Promise.resolve()}const k=KIND[col];return vWrite(Object.keys(items).map(id=>rowFor(k,id,items[id])))}
 function writeErr(e){toast(T('saveFail'))}
 function rebuild(){markNew(real);real.loaded=true;if(mode==='real'&&['home','stats','more','patient'].includes(S.view)&&overlay.hidden)render()}
 function applyRows(rows){
-  rows.forEach(r=>{if(!r||!r.kind||!maps[r.kind])return;if(r.deleted)delete maps[r.kind][r.id];else maps[r.kind][r.id]=r.data||{}});
+  rows.forEach(r=>{if(!r||!r.kind||!maps[r.kind])return;if(r.deleted)delete maps[r.kind][r.id];else maps[r.kind][r.id]=r.data||{};if(r.updated_at&&r.updated_at>lastSync)lastSync=r.updated_at});
   real.patients=Object.values(maps.patient).filter(p=>p&&p.id&&!p.deleted);
   real.visits=Object.values(maps.visit).filter(v=>v&&v.id&&v.date&&!v.deleted);
   real.symptoms={...maps.symptom};
   rebuild();
 }
-const cacheKey=()=>sbUser?'rapha-cache-'+sbUser.id:null;
-let cacheT;function cacheSave(){clearTimeout(cacheT);cacheT=setTimeout(()=>{try{const k=cacheKey();if(k)localStorage.setItem(k,JSON.stringify(maps))}catch(e){}},800)}
-function cacheLoad(){try{const d=JSON.parse(localStorage.getItem(cacheKey()));if(d){['patient','visit','symptom'].forEach(k=>maps[k]=d[k]||{});return true}}catch(e){}return false}
-async function fetchAll(){
-  const all=[];for(let from=0;;from+=1000){const {data,error}=await sb.from('records').select('kind,id,data,deleted').order('kind').order('id').range(from,from+999);
-    if(error)throw error;all.push(...data);if(data.length<1000)break}
-  ['patient','visit','symptom'].forEach(k=>maps[k]={});applyRows(all);cacheSave();
-}
+let cacheT;function cacheSave(){clearTimeout(cacheT);cacheT=setTimeout(()=>{try{localStorage.setItem('rapha-cache',JSON.stringify({maps,lastSync}))}catch(e){}},800)}
+function cacheLoad(){try{const d=JSON.parse(localStorage.getItem('rapha-cache'));if(d&&d.maps){['patient','visit','symptom'].forEach(k=>maps[k]=d.maps[k]||{});lastSync=d.lastSync||'';return true}}catch(e){}return false}
+let syncing=false;
+async function pull(){if(syncing||!vaultKey||dbState==='local')return;syncing=true;
+  try{const j=await call('list',{since:lastSync});if(j.rows.length){applyRows(j.rows);cacheSave()}dbState='ok'}
+  catch(e){if(e.code==='unknown_code'||e.code==='bad_code'){forgetDevice();toast(T('codeWrong'))}else if(!real.loaded){dbState='none';render()}}
+  finally{syncing=false}}
 async function startSync(){
-  ['patient','visit','symptom'].forEach(k=>maps[k]={});
+  ['patient','visit','symptom'].forEach(k=>maps[k]={});lastSync='';
   if(cacheLoad()){dbState='ok';applyRows([]);render()}else{dbState='loading';render()}
-  try{await fetchAll();dbState='ok'}catch(e){if(!real.loaded){dbState='none'}toast(T('saveFail'))}
-  render();
-  if(sbChan)sb.removeChannel(sbChan);
-  sbChan=sb.channel('rec-'+sbUser.id).on('postgres_changes',{event:'*',schema:'public',table:'records',filter:'user_id=eq.'+sbUser.id},pl=>{if(pl.new&&pl.new.kind){applyRows([pl.new]);cacheSave()}}).subscribe();
+  await pull();render();
 }
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&sb&&sbUser&&dbState!=='local')fetchAll().then(()=>{dbState='ok'}).catch(()=>{})});
+setInterval(()=>{if(document.visibilityState==='visible')pull()},20000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()});
+function forgetDevice(){try{localStorage.removeItem(KEY_STORE);localStorage.removeItem('rapha-cache')}catch(e){}vaultKey=null;lastSync='';['patient','visit','symptom'].forEach(k=>maps[k]={});
+  real.patients=[];real.visits=[];real.symptoms={};real.loaded=false;dbState='login';mode='real';go('home')}
+async function useCode(code,isNew){
+  vaultKey=code;
+  try{if(isNew)await call('init');await call('list',{since:'2999-01-01T00:00:00Z'})}catch(e){vaultKey=null;throw e}
+  try{localStorage.setItem(KEY_STORE,code);localStorage.removeItem('rapha-cache')}catch(e){}
+  await startSync();go('home');
+}
 
-// ---- login screen ----
+// ---- first screen: start on this device, or connect to the records started on another device ----
 let authMsg='';
 function renderLogin(){
-  view.innerHTML=`<section class="panel" style="max-width:520px;width:100%;align-self:center;gap:16px">
-    <h2>${T('loginTitle')}</h2><p style="margin:0">${T('loginIntro')}</p>
-    <label class="f">${T('email')}<input id="lgEmail" type="email" autocomplete="username" inputmode="email"></label>
-    <label class="f">${T('password')}<input id="lgPw" type="password" autocomplete="current-password" minlength="6"></label>
-    <div id="lgMsg">${authMsg}</div>
-    <button class="btn primary big" id="lgIn">${T('loginBtn')}</button>
-    <button class="btn" id="lgUp">${T('signupBtn')}</button>
-    <button class="btn" id="lgReset" style="border-color:transparent">${T('forgotBtn')}</button>
-    <p class="muted small" style="margin:0">${T('loginNote')}</p></section>
-    <button class="btn" id="lgPractice" style="align-self:center">${T('toPractice')}</button>`;
-  const em=view.querySelector('#lgEmail'),pw=view.querySelector('#lgPw'),msg=view.querySelector('#lgMsg');
-  const say=(t,err)=>{authMsg=t?`<div class="note${err?' err':''}">${t}</div>`:'';msg.innerHTML=authMsg};
-  const need=()=>{if(!em.value.trim()||pw.value.length<6){say(T('needEmailPw'),true);return false}return true};
-  const busy=on=>view.querySelectorAll('#lgIn,#lgUp,#lgReset').forEach(b=>b.disabled=on);
-  view.querySelector('#lgIn').onclick=async()=>{if(!need())return;busy(true);say(T('loggingIn'));
-    const {error}=await sb.auth.signInWithPassword({email:em.value.trim(),password:pw.value});busy(false);
-    if(error)say(/confirm/i.test(error.message)?T('needConfirm'):T('loginFail'),true);else authMsg=''};
-  view.querySelector('#lgUp').onclick=async()=>{if(!need())return;busy(true);
-    const {data,error}=await sb.auth.signUp({email:em.value.trim(),password:pw.value,options:{emailRedirectTo:location.href.split('#')[0]}});busy(false);
-    if(error)say(/registered|exists/i.test(error.message)?T('alreadyUser'):T('signupFail')+' ('+esc(error.message)+')',true);
-    else if(!data.session)say(T('checkEmail'));else authMsg=''};
-  view.querySelector('#lgReset').onclick=async()=>{if(!em.value.trim()){say(T('needEmail'),true);return}busy(true);
-    const {error}=await sb.auth.resetPasswordForEmail(em.value.trim(),{redirectTo:location.href.split('#')[0]});busy(false);
-    say(error?T('signupFail'):T('resetSent'),!!error)};
+  view.innerHTML=`<section class="panel" style="max-width:560px;width:100%;align-self:center;gap:16px">
+    <h2>${T('welcomeTitle')}</h2><p style="margin:0">${T('welcomeIntro')}</p>
+    <button class="btn primary big" id="wNew">${T('startHere')}</button>
+    <span class="muted small">${T('startHereHint')}</span></section>
+  <section class="panel" style="max-width:560px;width:100%;align-self:center;gap:12px">
+    <h3>${T('connectTitle')}</h3><p style="margin:0" class="small">${T('connectIntro')}</p>
+    <label class="f">${T('codeL')}<input id="wCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH-JKLM-NPQR-STUV" style="font-variant-numeric:tabular-nums;letter-spacing:.06em"></label>
+    <div id="wMsg">${authMsg}</div>
+    <button class="btn big" id="wJoin">${T('connectBtn')}</button></section>
+  <button class="btn" id="lgPractice" style="align-self:center">${T('toPractice')}</button>`;
+  const msg=view.querySelector('#wMsg');const say=(t,err)=>{authMsg=t?`<div class="note${err?' err':''}">${t}</div>`:'';msg.innerHTML=authMsg};
+  const busy=on=>view.querySelectorAll('#wNew,#wJoin').forEach(b=>b.disabled=on);
+  view.querySelector('#wNew').onclick=async()=>{busy(true);say(T('loading'));try{authMsg='';await useCode(newCode(),true);toast(T('startedToast'))}catch(e){busy(false);say(T('noDb'),true)}};
+  view.querySelector('#wJoin').onclick=async()=>{const c=cleanCode(view.querySelector('#wCode').value);
+    if(c.length!==20){say(T('codeShort'),true);return}busy(true);say(T('loading'));
+    try{authMsg='';await useCode(c,false);toast(T('connectedToast'))}catch(e){busy(false);say(e.code==='unknown_code'||e.code==='bad_code'?T('codeWrong'):T('noDb'),true)}};
   view.querySelector('#lgPractice').onclick=toggleMode;
-  pw.onkeydown=e=>{if(e.key==='Enter')view.querySelector('#lgIn').click()};
 }
-function renderNewPw(){
-  view.innerHTML=`<section class="panel" style="max-width:520px;width:100%;align-self:center;gap:16px"><h2>${T('newPwTitle')}</h2>
-    <label class="f">${T('password')}<input id="npPw" type="password" autocomplete="new-password" minlength="6"></label><div id="npMsg"></div>
-    <button class="btn primary big" id="npSave">${T('save')}</button></section>`;
-  view.querySelector('#npSave').onclick=async()=>{const v=view.querySelector('#npPw').value;const m=view.querySelector('#npMsg');
-    if(v.length<6){m.innerHTML=`<div class="note err">${T('needEmailPw')}</div>`;return}
-    const {error}=await sb.auth.updateUser({password:v});if(error){m.innerHTML=`<div class="note err">${T('signupFail')}</div>`;return}
-    pwRecovery=false;toast(T('pwChanged'));render()};
+function openDevices(){
+  const link=location.href.split('#')[0]+'#code='+vaultKey;
+  openSheet(`<div class="row between"><h2>${T('devTitle')}</h2><button class="btn" data-close>${T('close')}</button></div>
+  <p style="margin:0">${T('devIntro')}</p>
+  <div class="panel" style="align-items:center;text-align:center"><span class="muted small">${T('codeL')}</span>
+    <b style="font-size:1.5rem;letter-spacing:.08em;font-variant-numeric:tabular-nums;word-break:break-all">${fmtCode(vaultKey)}</b>
+    <div id="qr" style="background:#fff;padding:12px;border-radius:12px"></div><span class="muted small">${T('qrHint')}</span></div>
+  <div class="grid2"><button class="btn primary" id="cpCode">${T('copyCode')}</button><button class="btn" id="cpLink">${T('copyLink')}</button></div>
+  <div class="note">${T('codeSafe')}</div>
+  <button class="btn" id="dForget" style="border-color:var(--danger);color:var(--danger)">${T('forgetBtn')}</button>
+  <div id="fgBox"></div>`);
+  try{new QRCode(sheet.querySelector('#qr'),{text:link,width:200,height:200,correctLevel:QRCode.CorrectLevel.M})}catch(e){sheet.querySelector('#qr').remove()}
+  const cp=async(t)=>{try{await navigator.clipboard.writeText(t);toast(T('copied'))}catch(e){toast(t)}};
+  sheet.querySelector('#cpCode').onclick=()=>cp(fmtCode(vaultKey));
+  sheet.querySelector('#cpLink').onclick=()=>cp(link);
+  sheet.querySelector('#dForget').onclick=()=>{sheet.querySelector('#fgBox').innerHTML=`<div class="note err">${T('forgetWarn')}</div><button class="btn" id="fgYes" style="width:100%;margin-top:8px;border-color:var(--danger);color:var(--danger)">${T('forgetYes')}</button>`;
+    sheet.querySelector('#fgYes').onclick=()=>{overlay.hidden=true;forgetDevice()}};
 }
 let pwRecovery=false;
-async function logout(){if(sbChan){sb.removeChannel(sbChan);sbChan=null}await sb.auth.signOut();}
 
 async function boot(){
   downloads=localDownloads;
-  if(!window.supabase||!window.supabase.createClient){dbState='local';loadLocal();render();return}
-  sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-  sb.auth.onAuthStateChange((ev,ses)=>{
-    if(ev==='PASSWORD_RECOVERY'){pwRecovery=true}
-    const u=ses&&ses.user||null;
-    if((u&&u.id)===(sbUser&&sbUser.id)){if(pwRecovery)render();return}
-    sbUser=u;
-    if(u){setTimeout(startSync,0)}else{dbState='login';real.patients=[];real.visits=[];real.symptoms={};real.loaded=false;mode='real';go('home')}
-  });
-  const {data:{session}}=await sb.auth.getSession();
-  if(!session&&!sbUser){dbState='login';render()}
+  // a link like ...#code=XXXX connects this device
+  const m=location.hash.match(/code=([0-9A-Za-z-]+)/);
+  if(m){const c=cleanCode(m[1]);history.replaceState(null,'',location.pathname);if(c.length===20){try{await useCode(c,false);toast(T('connectedToast'));return}catch(e){authMsg=`<div class="note err">${T('codeWrong')}</div>`}}}
+  let k=null;try{k=localStorage.getItem(KEY_STORE)}catch(e){}
+  if(k&&k.length===20){vaultKey=k;await startSync();return}
+  dbState='login';render();
 }
 
 // write operations used by both modes
@@ -895,7 +925,6 @@ function render(){
   paintChrome();
   const cur={patient:'search',editp:'search',newp:'write',import:'write'}[S.view]||S.view;
   document.querySelectorAll('.navbtn').forEach(b=>b.setAttribute('aria-current',String(b.dataset.view===cur)));
-  if(mode==='real'&&pwRecovery&&sbUser){renderNewPw();return}
   if(mode==='real'&&dbState==='login'){renderLogin();return}
   if(mode==='real'&&dbState==='loading'){view.innerHTML=`<p class="muted">${T('loading')}</p>`;return}
   if(S.view==='patient'&&!P(S.patient))S.view='search';
@@ -1034,11 +1063,11 @@ function renderMore(){
     ${row('mLang',IC.globe,T('langL'),lang==='ko'?'한국어 → Español':'Español → 한국어')}
     ${row('mPractice',IC.practice,mode==='real'?T('toPractice'):T('toReal'),mode==='real'?T('practiceDesc'):T('modePractice'))}
     ${row('mHome',IC.home,T('homeLinkL'),T('homeLinkDesc'),'a','href="https://claude.ai/artifact/PcCu2aF8Xir8StLQkbsXnp" target="_blank" rel="noopener"')}
-    ${sbUser?row('mLogout',IC.device,T('logoutBtn'),esc(sbUser.email||'')):''}
+    ${vaultKey&&mode==='real'?row('mDevices',IC.device,T('devTitle'),T('devShort')):''}
   </div>
   <p class="muted small" style="margin:0">${dbState==='ok'?T('statusOk')+' · '+T('staffNote'):dbState==='local'?T('statusLocal'):T('noDb')}</p>`;
   const mp=view.querySelector('#mPhoto');if(mp)mp.onclick=()=>go('import');
-  const lo=view.querySelector('#mLogout');if(lo)lo.onclick=async()=>{await logout()};
+  const md=view.querySelector('#mDevices');if(md)md.onclick=openDevices;
   view.querySelector('#xBtn').onclick=()=>openExport();
   view.querySelector('#rBtn').onclick=()=>openReport();
   view.querySelector('#bBtn').onclick=()=>openBackup();
@@ -1668,7 +1697,7 @@ async function downloadFicha(p){
 // ================= read a photographed paper chart =================
 let sampleFn=null,imgLimits=null;
 const IMP={files:[],status:'idle',data:null,err:'',ctl:null};
-function photoReady(){return !!(sb&&sbUser&&dbState!=='local')}
+function photoReady(){return !!(vaultKey&&dbState==='ok')}
 imgLimits={maxCount:4,mediaTypes:['image/*']};
 // shrink a photo to a JPEG data URL (long side ≤ 2000px) so it uploads fast
 async function toJpeg(file){
@@ -1677,12 +1706,7 @@ async function toJpeg(file){
   c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.85)}
 async function aiRead(prompt,files,signal){
   const images=[];for(const f of files)images.push(await toJpeg(f));
-  const {data:{session}}=await sb.auth.getSession();
-  let r;try{r=await fetch(SB_URL+'/functions/v1/read-chart',{method:'POST',signal,headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+(session&&session.access_token||'')},body:JSON.stringify({prompt,images})})}
-  catch(e){const er=new Error('net');er.code=e&&e.name==='AbortError'?'cancelled':'network';throw er}
-  let j={};try{j=await r.json()}catch(e){}
-  if(!r.ok||j.error){const er=new Error(j.error||'upstream');er.code=j.error||'upstream';throw er}
-  return j.data}
+  return (await call('read',{prompt,images},signal)).data}
 function renderImport(){
   if(IMP.status==='review')return renderImportReview();
   const thumbs=IMP.files.map((f,i)=>`<div class="thumb"><img src="${f.url}" alt="${T('photoN')(i+1)}"><button class="btn" data-rm="${i}" aria-label="${T('removePhoto')}">✕</button></div>`).join('');
@@ -1738,7 +1762,7 @@ async function readPhotos(){
   }catch(e){
     IMP.status='idle';
     const c=e&&e.code;
-    IMP.err=c==='cancelled'?'':c==='not_allowed'||c==='not_signed_in'?T('impDenied'):c==='no_key'?T('impNoKey'):c==='bad_key'?T('impBadKey'):c==='no_credit'?T('impNoCredit'):c==='bad_model'?T('impBadModel'):c==='rate_limited'?T('impBusy'):c==='image_rejected'?T('impBadImg'):c==='invalid_json'?T('impFailRead'):T('impFail');
+    IMP.err=c==='cancelled'?'':c==='unknown_code'||c==='bad_code'?T('codeWrong'):c==='no_key'?T('impNoKey'):c==='bad_key'?T('impBadKey'):c==='no_credit'?T('impNoCredit'):c==='bad_model'?T('impBadModel'):c==='rate_limited'?T('impBusy'):c==='image_rejected'?T('impBadImg'):c==='invalid_json'?T('impFailRead'):T('impFail');
     renderImport();
   }
 }
