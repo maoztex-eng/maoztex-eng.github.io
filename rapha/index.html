@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1f5c46">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -50,6 +53,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .appbar h1{font-family:var(--display);font-size:1.2rem;margin:0;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .appbar .sub{font-size:.85rem;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fsbtn{flex:none;min-width:48px;min-height:44px;padding:0 10px;border-radius:12px;border:2px solid var(--on-pine);background:transparent;color:var(--on-pine);font:inherit;font-weight:700;cursor:pointer;display:flex;align-items:baseline;gap:1px;line-height:1}
+.hbtn{flex:none;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--on-pine);background:var(--on-pine);color:var(--pine);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.hbtn#hHelp{background:transparent;color:var(--on-pine)}
+@media (max-width:700px){.hbtn#hHelp{display:none}}
+@media (max-width:520px){.appbar .ttl h1{font-size:1rem}}
 .fsbtn .s{font-size:.8rem}.fsbtn .l{font-size:1.25rem}
 .fsbtn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .fsgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -292,6 +299,7 @@ tr.total td{font-weight:700;background:var(--pine);color:var(--on-pine)}
 <header class="appbar"><div class="wrap">
   <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v16M4 12h16"/><circle cx="12" cy="12" r="10" stroke-width="1.6"/></svg></span>
   <div class="ttl"><h1 id="hTitle"></h1><div class="sub" id="hSub"></div></div>
+  <button class="hbtn" id="hInstall" hidden></button><button class="hbtn" id="hHelp"></button>
   <button class="fsbtn" id="fsBtn" aria-label="글씨 크기 · Tamaño de letra"><span class="s">가</span><span class="l">가</span></button>
   <div class="lang" role="group" aria-label="언어 · Idioma"><button id="lang-ko" data-lang="ko">한국어</button><button id="lang-es" data-lang="es">ES</button></div>
 </div></header>
@@ -456,6 +464,11 @@ ko:{
   jSave:'백업 파일 저장하기',jLoad:'백업 파일 불러오기',jSaved:'백업 파일을 저장했어요.',jBad:'이 파일은 라파 백업 파일이 아니에요.',
   jLoading:'불러오는 중이에요…',jDone:(p,v)=>`불러왔어요. 새 환자 ${p}명 · 새 방문 기록 ${v}건`,jPractice:'연습 화면에서는 불러올 수 없어요.',
   micStop:'말하는 중 · 다시 누르면 멈춰요',
+  appBtn:'앱 설치',helpBtn:'사용방법',manInstall:'설치 설명서 (자세히)',manUse:'사용 설명서 (자세히)',manNote:'설명서는 claude.ai에서 열려요.',
+  helpSteps:['아래 가운데 ＋ 기록 버튼으로 진료 기록을 써요. 환자·증상·통증만 있으면 저장돼요.','📷 사진으로 입력: 종이 진료 카드를 찍으면 ChatGPT가 읽어서 채워요.','환자: 이름이나 전화번호로 찾고, 환자 화면에서 기록 PDF·엑셀을 받아요.','통계: 연도·월·날짜별 방문 수와 침·뜸·부항 사용량을 봐요.','더보기 → 기기 연결: 아이패드를 연결 코드로 이어요. 코드는 종이에 적어 두세요.','더보기 → 기록 백업 파일: 한 달에 한 번 저장해 두세요.'],
+  appInstall:'앱으로 설치하기',appInstallDesc:'Chrome에 앱처럼 설치해서 바탕화면·작업 표시줄에서 바로 열기',appInstalled:'이미 앱으로 설치되어 있어요.',appDone:'앱으로 설치했어요. 바탕화면이나 시작 메뉴의 ‘라파 기록’으로 여세요.',
+  appFileNote:'내려받은 파일에서는 설치할 수 없어요 · 사이트에서 설치하세요',appFileIntro:'지금은 내려받은 파일로 열려 있어서 앱으로 설치할 수 없어요. 아래 버튼으로 사이트를 연 뒤, 주소창 오른쪽의 설치 아이콘(모니터에 아래 화살표)이나 더보기 → ‘앱으로 설치하기’를 누르세요.',
+  appOpenSite:'사이트 열기 (maoztex-eng.github.io/rapha)',appFileCode:'사이트에서 처음 열면 ‘시작하기’ 화면이 나와요. 이 파일에서 쓰던 기록을 이어 쓰려면 더보기 → 기기 연결에 있는 연결 코드를 사이트의 ‘연결하기’에 넣으세요.',
   welcomeTitle:'시작하기',welcomeIntro:'비밀번호 없이 써요. 이 기기에서 처음 시작하거나, 다른 기기에서 받은 연결 코드로 같은 기록에 연결하세요.',
   startHere:'이 기기에서 처음 시작하기',startHereHint:'처음 한 번만 누르세요. 노트북에서 먼저 시작하고, 아이패드는 아래 ‘연결하기’로 이어 주세요.',
   connectTitle:'다른 기기의 기록에 연결하기',connectIntro:'먼저 시작한 기기의 ‘더보기 → 기기 연결 (아이패드 추가)’에 나온 20글자 코드를 넣으세요. QR이나 연결 링크로 열면 자동으로 연결돼요.',
@@ -617,6 +630,11 @@ es:{
   jSave:'Guardar respaldo',jLoad:'Cargar respaldo',jSaved:'Se guardó el respaldo.',jBad:'Este archivo no es un respaldo de Rafa.',
   jLoading:'Cargando…',jDone:(p,v)=>`Listo. Pacientes nuevos: ${p} · visitas nuevas: ${v}`,jPractice:'En el modo de práctica no se puede cargar.',
   micStop:'Escuchando · toque otra vez para parar',
+  appBtn:'Instalar',helpBtn:'Cómo usar',manInstall:'Manual de instalación',manUse:'Manual de uso',manNote:'Los manuales se abren en claude.ai (en coreano).',
+  helpSteps:['Con ＋ Registrar (abajo al centro) anote la consulta. Basta con paciente, síntoma y dolor.','📷 Desde foto: tome la ficha de papel y ChatGPT la llena.','Pacientes: busque por nombre o teléfono; en el paciente descargue PDF o Excel.','Resumen: visitas por año, mes y día, y uso de agujas, moxa y ventosas.','Más → Conectar equipo: conecte el iPad con el código. Anótelo en papel.','Más → Archivo de respaldo: guárdelo una vez al mes.'],
+  appInstall:'Instalar como app',appInstallDesc:'Instalar en Chrome y abrir desde el escritorio o la barra de tareas',appInstalled:'Ya está instalada como app.',appDone:'Se instaló la app. Ábrala con “Rafa” en el escritorio o el menú Inicio.',
+  appFileNote:'Desde el archivo descargado no se puede instalar · instálela desde el sitio',appFileIntro:'Ahora está abierta como archivo descargado y no se puede instalar. Abra el sitio con el botón y toque el ícono de instalar en la barra de direcciones o Más → “Instalar como app”.',
+  appOpenSite:'Abrir el sitio (maoztex-eng.github.io/rapha)',appFileCode:'En el sitio aparece “Comenzar”. Para seguir con los mismos registros, escriba en “Conectar” el código de Más → Conectar equipo.',
   welcomeTitle:'Comenzar',welcomeIntro:'Se usa sin contraseña. Empiece en este equipo, o conéctese a los registros de otro equipo con su código.',
   startHere:'Empezar en este equipo',startHereHint:'Tóquelo solo la primera vez. Empiece en la computadora y conecte el iPad abajo con “Conectar”.',
   connectTitle:'Conectar con los registros de otro equipo',connectIntro:'Escriba el código de 20 letras que aparece en “Más → Conectar equipo (agregar iPad)” del primer equipo. Con el QR o el enlace se conecta solo.',
@@ -663,6 +681,8 @@ const NEEDLE={types:['kr','cn','etcN'],gauge:['0.16','0.18','0.20','0.25','0.30'
 const COND_ES={'없음':'Ninguna','고혈압':'Hipertensión','당뇨':'Diabetes','관절염':'Artritis'};
 const SYM=Object.keys(SYM_ES).filter(s=>s!=='기타'),PTS=Object.keys(PT_INFO);
 
+const isFile=location.protocol==='file:';
+let installEvt=null,installed=matchMedia('(display-mode: standalone)').matches;
 let lang='ko';try{lang=localStorage.getItem('rapha-lang')||'ko'}catch(e){}
 // text size: 0 보통 · 1 크게 · 2 더 크게 · 3 아주 크게 (default 크게 for older eyes)
 let fs=1;try{const v=localStorage.getItem('rapha-fs');if(v!==null)fs=Math.min(3,Math.max(0,+v||0))}catch(e){}
@@ -908,6 +928,8 @@ function paintChrome(){
   document.getElementById('hSub').textContent=`${T('staff')} · ${ld}`;
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
   document.querySelectorAll('.nl[data-k]').forEach(el=>el.textContent=T(el.dataset.k));
+  const hi=document.getElementById('hInstall');hi.textContent='⬇ '+T('appBtn');hi.hidden=installed;
+  document.getElementById('hHelp').textContent=T('helpBtn');
   // the strip shows only when something is unusual: practice mode or no saving
   const mb=document.getElementById('modebar');
   mb.hidden=!(mode==='practice'||dbState==='none');
@@ -1058,6 +1080,7 @@ function renderMore(){
   <div class="sect-title">${T('moreSettings')}</div>
   <div class="menu">
     ${row('mVoice',`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`,T('voiceTitle'),T('voiceShort'))}
+    ${row('mApp',IC.backup,T('appInstall'),isFile?T('appFileNote'):installed?T('appInstalled'):T('appInstallDesc'))}
     ${row('mInstall',IC.device,T('installTitle'),T('installShort'))}
     ${row('mFont','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l5-14 5 14M5 14h6M15 19l3.5-9 3.5 9M16.3 16h4.4"/></svg>',T('fsTitle'),T('fs'+fs))}
     ${row('mLang',IC.globe,T('langL'),lang==='ko'?'한국어 → Español':'Español → 한국어')}
@@ -1074,6 +1097,7 @@ function renderMore(){
   view.querySelector('#jBtn').onclick=()=>openJson();
   view.querySelector('#mVoice').onclick=()=>openVoiceGuide();
   view.querySelector('#mInstall').onclick=()=>openInstall();
+  view.querySelector('#mApp').onclick=installApp;
   view.querySelector('#mFont').onclick=openFont;
   view.querySelector('#mLang').onclick=()=>setLang(lang==='ko'?'es':'ko');
   view.querySelector('#mPractice').onclick=toggleMode;
@@ -2416,6 +2440,26 @@ function openReport(){
 // ================= toast =================
 let tt;
 function toast(msg,undo){const t=document.getElementById('toast');t.innerHTML=`<span>${esc(msg)}</span>${undo?`<button>${T('undo')}</button>`:''}`;t.hidden=false;if(undo)t.querySelector('button').onclick=()=>{t.hidden=true;undo()};clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,7000)}
+
+// ---- install as an app (Chrome) ----
+const SITE='https://maoztex-eng.github.io/rapha/';
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
+addEventListener('appinstalled',()=>{installed=true;installEvt=null;paintChrome();toast(T('appDone'))});
+document.getElementById('hInstall').onclick=()=>installApp();
+document.getElementById('hHelp').onclick=()=>openHelp();
+function openHelp(){openSheet(`<div class="row between"><h2>${T('helpBtn')}</h2><button class="btn" data-close>${T('close')}</button></div>
+  <ol class="steps">${T('helpSteps').map(x=>`<li>${x}</li>`).join('')}</ol>
+  <div class="menu"><a class="mrow" href="https://claude.ai/artifact/BtVUExN6SH3En92ohswb6s" target="_blank" rel="noopener"><span class="grow"><b>${T('manInstall')}</b></span><span class="chev">›</span></a><a class="mrow" href="https://claude.ai/artifact/42ri6fLw1rikVXqos2WTMG" target="_blank" rel="noopener"><span class="grow"><b>${T('manUse')}</b></span><span class="chev">›</span></a></div>
+  <p class="muted small" style="margin:0">${T('manNote')}</p>`)}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+async function installApp(){
+  if(isFile){openSheet(`<div class="row between"><h2>${T('appInstall')}</h2><button class="btn" data-close>${T('close')}</button></div>
+    <p style="margin:0">${T('appFileIntro')}</p><a class="btn primary big" href="${SITE}" target="_blank" rel="noopener">${T('appOpenSite')}</a>
+    <div class="note">${T('appFileCode')}</div>`);return}
+  if(installed){toast(T('appInstalled'));return}
+  if(installEvt){installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;return}
+  openInstall();
+}
 
 document.documentElement.lang=lang;
 render();

@@ -1,0 +1,16 @@
+{
+  "name": "여호와 라파 환자 기록",
+  "short_name": "라파 기록",
+  "description": "여호와 라파 침술원 환자 진료 기록",
+  "id": "/rapha/",
+  "start_url": "/rapha/",
+  "scope": "/rapha/",
+  "display": "standalone",
+  "background_color": "#f3f5f1",
+  "theme_color": "#1f5c46",
+  "lang": "ko",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
