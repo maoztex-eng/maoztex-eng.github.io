@@ -364,7 +364,7 @@ ko:{
   pDay:'오늘',pWeek:'이번 주',pMonth:'이번 달',pYear:y=>`${y}년`,pAll:'전체',
   xlsxTitle:'엑셀 파일 받기',xlsxSave:'엑셀 파일 저장하기',xlsxDone:'엑셀 파일을 저장했어요.',xlsxFail:'엑셀 파일을 만들지 못했어요. 잠시 후 다시 눌러 주세요.',
   xlsxNoDl:'이 화면에서는 파일을 저장할 수 없어요.',xlsxEmpty:'이 기간에는 기록이 없어요.',
-  xlsxNote:'글씨 16 크기로 크게, 꼭 필요한 칸만 들어가요. 첫 번째 시트는 방문 명단, 두 번째 시트는 날짜별 합계예요.',
+  xlsxNote:'글씨 16 크기로 크게, 꼭 필요한 칸만 들어가요. 첫 번째 시트는 방문 명단, 두 번째는 날짜별 합계, 세 번째는 침·뜸·부항 사용량이에요.',
   sheetList:'방문 명단',sheetSum:'합계',
   colDate:'날짜',colName:'이름',colCount:'방문 횟수',colSym:'증상',colPain:'통증',colSt:'상태',colPeriod:'기간',colVisits:'방문',
   totalRow:'총합계',xTitle:l=>`여호와 라파 침술원 방문 기록 · ${l}`,
@@ -388,13 +388,13 @@ ko:{
   diagL:'진단',diagPh:'예: 요추 염좌, 기혈 부족',pulseS:'절진 · 맥 자리',pulseHint:'종이 진료 카드의 절진 칸 그대로예요. 누를 때마다 ↑ 실 → ↓ 허 → 지움',rh:'右手',lh:'左手',pulseR:'절진 오른손',pulseL:'절진 왼손',pulseNote:'메모 (예: 활맥, 침맥)',
   treatL:'치료 내용',treatHint:'(위에서 고른 침 자리와 함께 저장돼요)',treatPh:'예: 전침 15분, 부항 등에',doctorL:'담당 선생님 (Doctor)',doctorPh:'이름',
   photoShort:'사진으로 입력',impTitle:'종이 차트 사진으로 입력',impShort:'손글씨 진료 카드를 찍으면 자동으로 읽어서 채워요',
-  impIntro:'종이 진료 카드(FICHA)를 사진으로 찍으면 Claude가 손글씨를 읽어서 환자 정보와 방문 기록을 채워 드려요. 저장하기 전에 꼭 한 번 확인해 주세요.',
+  impIntro:'종이 진료 카드(FICHA)를 사진으로 찍으면 ChatGPT가 손글씨를 읽어서 환자 정보와 방문 기록을 채워 드려요. 저장하기 전에 꼭 한 번 확인해 주세요.',
   impTips:['밝은 곳에서 종이를 평평하게 펴고, 종이 전체가 화면에 나오게 찍으세요.','앞면(환자 정보)과 뒷면(재방문 기록)을 함께 올리면 한 번에 읽어요.','한 환자의 종이만 함께 올리세요. 다른 환자는 따로 해 주세요.','흘려 쓴 글씨는 틀릴 수 있어요. 노란색 칸은 꼭 확인해 주세요.'],
   takePhoto:'사진 찍기 / 고르기',addPhoto:'사진 더 넣기',removePhoto:'사진 빼기',photoN:n=>`사진 ${n}`,maxPhotos:n=>`한 번에 사진 ${n}장까지 넣을 수 있어요.`,
-  readStart:'글씨 읽기 시작',reading:'손글씨를 읽는 중이에요…',readingHint:'1~2분 걸릴 수 있어요. 처음에는 ‘Claude 사용 허용’ 창이 뜨면 허용을 눌러 주세요.',stop:'그만하기',
-  impPrivacy:'사진은 글씨를 읽는 데에만 쓰이고, 확인 후 저장한 글자만 기록에 남아요. 읽기에는 내 Claude 사용량이 조금 쓰여요.',
-  impUnavail:'이 기능은 claude.ai에 로그인해서 열었을 때만 쓸 수 있어요.',impLocal:'내려받은 파일에서는 사진 읽기를 쓸 수 없어요. claude.ai 링크에서 쓰시거나, 사진을 Claude 대화창에 보내 주세요.',
-  impDenied:'Claude 사용이 허용되지 않아 사진을 읽지 못했어요. 페이지를 다시 열고 허용을 눌러 주세요.',impBusy:'지금은 요청이 많아요. 잠시 후 다시 눌러 주세요.',impBadImg:'이 사진은 열 수 없어요. JPG나 PNG 사진으로 다시 찍어 주세요.',
+  readStart:'글씨 읽기 시작',reading:'손글씨를 읽는 중이에요…',readingHint:'1~2분 걸릴 수 있어요. 화면을 닫지 말고 기다려 주세요.',stop:'그만하기',
+  impPrivacy:'사진은 글씨를 읽는 데에만 쓰이고, 확인 후 저장한 글자만 기록에 남아요. 읽을 때마다 OpenAI(ChatGPT) 이용료가 조금 들어요.',
+  impUnavail:'로그인한 뒤에 쓸 수 있어요.',impLocal:'인터넷에 연결되어 있어야 사진 읽기를 쓸 수 있어요.',impNoKey:'ChatGPT 연결 열쇠(API 키)가 아직 등록되지 않았어요. Supabase 설정에 OPENAI_API_KEY를 넣어 주세요.',impBadKey:'ChatGPT 연결 열쇠(API 키)가 맞지 않아요. 키를 다시 확인해 주세요.',impNoCredit:'OpenAI 계정에 남은 이용료가 없어요. OpenAI 결제 페이지에서 충전해 주세요.',impBadModel:'설정한 ChatGPT 모델 이름을 찾을 수 없어요. OPENAI_MODEL 값을 확인해 주세요.',
+  impDenied:'이 계정은 사진 읽기를 쓸 수 없어요. 허용된 이메일로 로그인해 주세요.',impBusy:'지금은 요청이 많아요. 잠시 후 다시 눌러 주세요.',impBadImg:'이 사진은 열 수 없어요. JPG나 PNG 사진으로 다시 찍어 주세요.',
   impFailRead:'글씨를 읽지 못했어요. 더 밝고 선명하게 다시 찍어 주세요.',impFail:'연결이 끊겨 읽지 못했어요. 다시 눌러 주세요.',notChart:'진료 카드 사진이 아닌 것 같아요. 종이 전체가 나오게 다시 찍어 주세요.',
   reviewTitle:'읽은 내용 확인',reviewHint:'사진에서 읽은 내용이에요. 노란색 칸은 글씨가 흐려서 확인이 필요해요. 틀린 곳을 고친 뒤 저장하세요. 사진을 누르면 크게 볼 수 있어요.',
   whoIs:'어느 환자인가요?',addToExisting:'이미 등록된 환자에 추가',asNew:'새 환자로 등록',updateExisting:'비어 있던 정보만 사진 내용으로 채워져요. 고칠 곳이 있으면 고치세요.',
@@ -430,7 +430,7 @@ ko:{
   fsNote:'고른 크기는 이 기기에 기억돼요. 아이패드와 휴대폰에서 따로 정할 수 있어요. 손가락 두 개로 벌려서 화면을 더 크게 볼 수도 있어요.',
   installNote:'아이콘으로 열어도 기록은 같은 곳에 저장돼요. 처음 한 번 로그인하면 다음부터는 바로 열려요.',
   voiceTitle:'말로 입력하기 (음성)',voiceShort:'휴대폰·아이패드 키보드의 마이크로 말하기',
-  voiceIntro:'🎤 말하기 버튼을 누르면 키보드가 열려요. 키보드에 있는 마이크 버튼을 누르고 말하면 글자로 바뀌어요.',
+  voiceIntro:'노트북 Chrome에서는 🎤 말하기 버튼을 누르고 바로 말하면 글자로 바뀌어요. 아이패드에서 바로 안 되면 키보드가 열리니, 키보드의 마이크 버튼을 누르고 말하세요.',
   dev_ios:'아이패드 · 아이폰',dev_android:'안드로이드 휴대폰',dev_mac:'맥 노트북',dev_win:'윈도우 노트북',thisDevice:'지금 이 기기',
   voice_ios:['키보드 아래쪽의 🎤 마이크 버튼을 누르고 말하세요.','다 말했으면 마이크 버튼을 한 번 더 누르세요.','스페인어로 말하려면 키보드의 🌐 지구본 버튼으로 스페인어 키보드로 바꾼 뒤 말하세요.','마이크 버튼이 안 보이면: 설정 → 일반 → 키보드 → ‘받아쓰기 활성화’를 켜고, ‘키보드’에 스페인어를 추가하세요. (처음 한 번만)'],
   voice_android:['키보드(Gboard) 오른쪽 위의 🎤 마이크를 누르고 말하세요.','말을 멈추면 글자가 자동으로 들어가요.','스페인어로 말하려면 키보드의 🌐 버튼으로 언어를 바꾸세요.','언어가 없으면: Gboard 설정 → 언어 → 한국어와 Español을 추가하세요. (처음 한 번만)'],
@@ -516,7 +516,7 @@ es:{
   pDay:'Hoy',pWeek:'Esta semana',pMonth:'Este mes',pYear:y=>`${y}`,pAll:'Todo',
   xlsxTitle:'Descargar Excel',xlsxSave:'Guardar archivo Excel',xlsxDone:'Se guardó el archivo Excel.',xlsxFail:'No se pudo crear el archivo. Intente de nuevo en un momento.',
   xlsxNoDl:'En esta pantalla no se pueden guardar archivos.',xlsxEmpty:'No hay visitas en este periodo.',
-  xlsxNote:'Letra tamaño 16, solo las columnas necesarias. Hoja 1: lista de visitas. Hoja 2: totales por día.',
+  xlsxNote:'Letra tamaño 16, solo las columnas necesarias. Hoja 1: lista de visitas. Hoja 2: totales por día. Hoja 3: uso de agujas, moxa y ventosas.',
   sheetList:'Visitas',sheetSum:'Totales',
   colDate:'Fecha',colName:'Nombre',colCount:'N.º de visita',colSym:'Síntoma',colPain:'Dolor',colSt:'Estado',colPeriod:'Periodo',colVisits:'Visitas',
   totalRow:'Total general',xTitle:l=>`Centro Jehová Rafa · visitas · ${l}`,
@@ -540,13 +540,13 @@ es:{
   diagL:'Diagnóstico',diagPh:'Ej.: lumbalgia, deficiencia de qi',pulseS:'Toma de pulso (절진)',pulseHint:'Igual que en la ficha de papel. Cada toque: ↑ lleno → ↓ vacío → borrar',rh:'右手',lh:'左手',pulseR:'Pulso derecha',pulseL:'Pulso izquierda',pulseNote:'Nota (ej.: pulso resbaladizo)',
   treatL:'Tratamiento',treatHint:'(se guarda junto con los puntos elegidos arriba)',treatPh:'Ej.: electroacupuntura 15 min, ventosas en la espalda',doctorL:'Doctor',doctorPh:'Nombre',
   photoShort:'Desde foto',impTitle:'Pasar ficha de papel con foto',impShort:'Tome una foto de la ficha escrita a mano y se llena sola',
-  impIntro:'Tome una foto de la ficha de papel (FICHA) y Claude lee la letra a mano para llenar los datos y las visitas. Revíselo siempre antes de guardar.',
+  impIntro:'Tome una foto de la ficha de papel (FICHA) y ChatGPT lee la letra a mano para llenar los datos y las visitas. Revíselo siempre antes de guardar.',
   impTips:['Con buena luz, ponga la hoja plana y que salga completa en la foto.','Puede subir el frente (datos) y el reverso (visitas) juntos.','Suba solo hojas de un mismo paciente; los demás, por separado.','La letra cursiva puede leerse mal. Revise los campos amarillos.'],
   takePhoto:'Tomar o elegir foto',addPhoto:'Agregar otra foto',removePhoto:'Quitar foto',photoN:n=>`Foto ${n}`,maxPhotos:n=>`Hasta ${n} fotos a la vez.`,
-  readStart:'Leer la letra',reading:'Leyendo la letra a mano…',readingHint:'Puede tardar 1 o 2 minutos. Si aparece “Permitir Claude”, tóquelo.',stop:'Detener',
-  impPrivacy:'La foto solo se usa para leer la letra; solo se guarda el texto que usted revise. La lectura usa un poco de su uso de Claude.',
-  impUnavail:'Esta función solo funciona al abrir la página con su sesión de claude.ai.',impLocal:'En el archivo descargado no se pueden leer fotos. Use el enlace de claude.ai o envíe la foto en el chat de Claude.',
-  impDenied:'No se permitió usar Claude. Abra la página otra vez y toque Permitir.',impBusy:'Hay muchas solicitudes ahora. Intente en un momento.',impBadImg:'No se puede abrir esta foto. Tómela otra vez en JPG o PNG.',
+  readStart:'Leer la letra',reading:'Leyendo la letra a mano…',readingHint:'Puede tardar 1 o 2 minutos. No cierre la pantalla.',stop:'Detener',
+  impPrivacy:'La foto solo se usa para leer la letra; solo se guarda el texto que usted revise. Cada lectura tiene un pequeño costo de OpenAI (ChatGPT).',
+  impUnavail:'Disponible después de iniciar sesión.',impLocal:'Se necesita internet para leer fotos.',impNoKey:'Falta registrar la clave de ChatGPT (API key). Agregue OPENAI_API_KEY en Supabase.',impBadKey:'La clave de ChatGPT (API key) no es válida. Revísela.',impNoCredit:'La cuenta de OpenAI no tiene saldo. Recárguela en la página de pagos de OpenAI.',impBadModel:'No se encontró el modelo de ChatGPT configurado. Revise OPENAI_MODEL.',
+  impDenied:'Esta cuenta no puede leer fotos. Inicie sesión con el correo permitido.',impBusy:'Hay muchas solicitudes ahora. Intente en un momento.',impBadImg:'No se puede abrir esta foto. Tómela otra vez en JPG o PNG.',
   impFailRead:'No se pudo leer la letra. Tome la foto con más luz y nitidez.',impFail:'Se cortó la conexión. Toque otra vez.',notChart:'No parece una ficha. Tome la foto con la hoja completa.',
   reviewTitle:'Revisar lo leído',reviewHint:'Esto es lo que se leyó en la foto. Los campos amarillos estaban borrosos: revíselos. Corrija y luego guarde. Toque la foto para verla grande.',
   whoIs:'¿Qué paciente es?',addToExisting:'Agregar a paciente registrado',asNew:'Registrar como paciente nuevo',updateExisting:'Solo se llenan los datos que estaban vacíos. Corrija si hace falta.',
@@ -582,7 +582,7 @@ es:{
   fsNote:'El tamaño elegido se recuerda en este equipo; en el iPad y en el celular se puede elegir por separado. También puede ampliar con dos dedos.',
   installNote:'Desde el ícono los registros se guardan en el mismo lugar. Después de iniciar sesión una vez, se abre directo.',
   voiceTitle:'Dictar por voz',voiceShort:'Hablar con el micrófono del teclado del celular o iPad',
-  voiceIntro:'Al tocar 🎤 Hablar se abre el teclado. Toque el micrófono del teclado y hable: se convierte en texto.',
+  voiceIntro:'En Chrome de la computadora toque 🎤 Hablar y hable: se convierte en texto. Si en el iPad no funciona directo, se abre el teclado: toque su micrófono y hable.',
   dev_ios:'iPad · iPhone',dev_android:'Celular Android',dev_mac:'Computadora Mac',dev_win:'Computadora Windows',thisDevice:'Este equipo',
   voice_ios:['Toque el micrófono 🎤 abajo en el teclado y hable.','Cuando termine, toque el micrófono otra vez.','Para hablar en coreano, cambie de teclado con el botón 🌐.','Si no ve el micrófono: Ajustes → General → Teclado → active “Dictado” y agregue el teclado coreano si lo necesita. (Solo una vez)'],
   voice_android:['Toque el micrófono 🎤 arriba a la derecha del teclado (Gboard) y hable.','Al dejar de hablar, el texto aparece solo.','Para hablar en coreano, cambie el idioma con el botón 🌐.','Si falta un idioma: ajustes de Gboard → Idiomas → agregue Español y 한국어. (Solo una vez)'],
@@ -1668,7 +1668,21 @@ async function downloadFicha(p){
 // ================= read a photographed paper chart =================
 let sampleFn=null,imgLimits=null;
 const IMP={files:[],status:'idle',data:null,err:'',ctl:null};
-function photoReady(){return !!(sampleFn&&imgLimits)}
+function photoReady(){return !!(sb&&sbUser&&dbState!=='local')}
+imgLimits={maxCount:4,mediaTypes:['image/*']};
+// shrink a photo to a JPEG data URL (long side ≤ 2000px) so it uploads fast
+async function toJpeg(file){
+  let bmp;try{bmp=await createImageBitmap(file)}catch(e){const er=new Error('bad');er.code='image_rejected';throw er}
+  const k=Math.min(1,2000/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.85)}
+async function aiRead(prompt,files,signal){
+  const images=[];for(const f of files)images.push(await toJpeg(f));
+  const {data:{session}}=await sb.auth.getSession();
+  let r;try{r=await fetch(SB_URL+'/functions/v1/read-chart',{method:'POST',signal,headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+(session&&session.access_token||'')},body:JSON.stringify({prompt,images})})}
+  catch(e){const er=new Error('net');er.code=e&&e.name==='AbortError'?'cancelled':'network';throw er}
+  let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok||j.error){const er=new Error(j.error||'upstream');er.code=j.error||'upstream';throw er}
+  return j.data}
 function renderImport(){
   if(IMP.status==='review')return renderImportReview();
   const thumbs=IMP.files.map((f,i)=>`<div class="thumb"><img src="${f.url}" alt="${T('photoN')(i+1)}"><button class="btn" data-rm="${i}" aria-label="${T('removePhoto')}">✕</button></div>`).join('');
@@ -1691,7 +1705,7 @@ function renderImport(){
   if(pick)pick.onchange=()=>{[...pick.files].slice(0,max-IMP.files.length).forEach(f=>IMP.files.push({file:f,url:URL.createObjectURL(f)}));IMP.err='';renderImport()};
   view.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const [f]=IMP.files.splice(+b.dataset.rm,1);URL.revokeObjectURL(f.url);renderImport()});
   const rb=view.querySelector('#readBtn');if(rb)rb.onclick=readPhotos;
-  const sb=view.querySelector('#stopRead');if(sb)sb.onclick=()=>IMP.ctl&&IMP.ctl.abort();
+  const stopB=view.querySelector('#stopRead');if(stopB)stopB.onclick=()=>IMP.ctl&&IMP.ctl.abort();
 }
 function photoPrompt(){
   const pts=Object.entries(PT_INFO).map(([k,[c,py]])=>`${k}=${c}=${py}`).join(', ');
@@ -1718,13 +1732,13 @@ Reply with only JSON of this shape:
 async function readPhotos(){
   IMP.status='reading';IMP.err='';IMP.ctl=new AbortController();renderImport();
   try{
-    const data=await sampleFn.json(photoPrompt(),{images:IMP.files.map(f=>f.file),modelTier:'complex',signal:IMP.ctl.signal,cache:false});
+    const data=await aiRead(photoPrompt(),IMP.files.map(f=>f.file),IMP.ctl.signal);
     if(!data||data.notChart){IMP.status='idle';IMP.err=T('notChart');return renderImport()}
     IMP.data=normalizeImport(data);IMP.status='review';IMP.match=null;render();window.scrollTo({top:0});
   }catch(e){
     IMP.status='idle';
     const c=e&&e.code;
-    IMP.err=c==='cancelled'?'':c==='not_granted'||c==='sampling_disabled'?T('impDenied'):c==='rate_limited'?T('impBusy'):c==='image_rejected'?T('impBadImg'):c==='invalid_json'||c==='empty_completion'||c==='refused'?T('impFailRead'):T('impFail');
+    IMP.err=c==='cancelled'?'':c==='not_allowed'||c==='not_signed_in'?T('impDenied'):c==='no_key'?T('impNoKey'):c==='bad_key'?T('impBadKey'):c==='no_credit'?T('impNoCredit'):c==='bad_model'?T('impBadModel'):c==='rate_limited'?T('impBusy'):c==='image_rejected'?T('impBadImg'):c==='invalid_json'?T('impFailRead'):T('impFail');
     renderImport();
   }
 }
